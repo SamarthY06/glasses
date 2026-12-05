@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/backend_state.schema.json",
+  "title": "backend_state (adapter -> phone)",
+  "description": "Sent to every connected device whenever the adapter's link to OpenValet changes state.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "backend_state"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "backend": {
+      "$ref": "common.schema.json#/$defs/backend"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "backend"
+  ],
+  "examples": [
+    {
+      "type": "backend_state",
+      "seq": 12,
+      "backend": {
+        "state": "offline",
+        "detail": "OpenValet is not running on this Mac"
+      }
+    },
+    {
+      "type": "backend_state",
+      "seq": 13,
+      "backend": {
+        "state": "online",
+        "api": "1.3"
+      }
+    },
+    {
+      "type": "backend_state",
+      "seq": 14,
+      "backend": {
+        "state": "incompatible",
+        "detail": "OpenValet API 1.4, adapter expects 1.3"
+      }
+    }
+  ]
+}

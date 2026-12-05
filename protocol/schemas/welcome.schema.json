@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/welcome.schema.json",
+  "title": "welcome (adapter -> phone)",
+  "description": "Answer to hello. Always seq 0. Replayed messages (resume = replayed) follow it in seq order with their original seq.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "welcome"
+    },
+    "seq": {
+      "const": 0
+    },
+    "protocol": {
+      "const": 1
+    },
+    "session_id": {
+      "$ref": "common.schema.json#/$defs/id",
+      "description": "Changes every time the adapter process starts."
+    },
+    "adapter_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "resume": {
+      "enum": [
+        "none",
+        "replayed",
+        "reset"
+      ],
+      "description": "none = no resume requested; replayed = missed messages follow; reset = unknown session or gap, seq restarts at 1, phone resends unfinished asks."
+    },
+    "replayed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "backend": {
+      "$ref": "common.schema.json#/$defs/backend"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_ws_message_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_frame_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_ask_text_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "soft_timeout_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "turn_timeout_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirm_window_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "max_ws_message_bytes",
+        "max_frame_bytes",
+        "max_ask_text_chars",
+        "soft_timeout_ms",
+        "turn_timeout_ms",
+        "confirm_window_ms"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "protocol",
+    "session_id",
+    "adapter_version",
+    "resume",
+    "replayed",
+    "backend",
+    "limits"
+  ],
+  "examples": [
+    {
+      "type": "welcome",
+      "seq": 0,
+      "protocol": 1,
+      "session_id": "01938a2e-5a10-7c22-8e3f-1b2c3d4e5f60",
+      "adapter_version": "0.1.0",
+      "resume": "replayed",
+      "replayed": 2,
+      "backend": {
+        "state": "online",
+        "api": "1.3"
+      },
+      "limits": {
+        "max_ws_message_bytes": 65536,
+        "max_frame_bytes": 2097152,
+        "max_ask_text_chars": 2000,
+        "soft_timeout_ms": 15000,
+        "turn_timeout_ms": 300000,
+        "confirm_window_ms": 10000
+      }
+    },
+    {
+      "type": "welcome",
+      "seq": 0,
+      "protocol": 1,
+      "session_id": "01938a2e-5a10-7c22-8e3f-1b2c3d4e5f60",
+      "adapter_version": "0.1.0",
+      "resume": "none",
+      "replayed": 0,
+      "backend": {
+        "state": "offline",
+        "detail": "OpenValet is not running on this Mac"
+      },
+      "limits": {
+        "max_ws_message_bytes": 65536,
+        "max_frame_bytes": 2097152,
+        "max_ask_text_chars": 2000,
+        "soft_timeout_ms": 15000,
+        "turn_timeout_ms": 300000,
+        "confirm_window_ms": 10000
+      }
+    }
+  ]
+}

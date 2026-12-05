@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/http_frame_put_response.schema.json",
+  "title": "PUT /v1/frames/{turn_id} response",
+  "description": "201 when stored, 200 when identical bytes were already stored for that turn_id.",
+  "type": "object",
+  "properties": {
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "turn_id",
+    "bytes"
+  ],
+  "examples": [
+    {
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "bytes": 143211
+    }
+  ]
+}

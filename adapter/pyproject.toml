@@ -1,0 +1,49 @@
+[project]
+name = "glasses-adapter"
+version = "0.1.0"
+description = "Glasses Adapter: connects the Glasses glasses app to OpenValet's agentd brain API"
+readme = { text = "Glasses Adapter. See ../README.md and ../protocol/PROTOCOL.md.", content-type = "text/plain" }
+requires-python = ">=3.12"
+dependencies = ["aiohttp>=3.11,<4"]
+
+[project.scripts]
+glasses-adapter = "glasses_adapter.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glasses_adapter"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "jsonschema>=4.23",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+strict = true
+packages = ["glasses_adapter"]
+mypy_path = "src"
+
+[tool.ruff.lint.per-file-ignores]
+# test helpers take an explicit timeout so each assertion reads clearly
+"tests/helpers.py" = ["ASYNC109"]

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/answer.schema.json",
+  "title": "answer (phone -> adapter)",
+  "description": "The user's answer to an open confirm. text = what the user said (the adapter classifies it as yes / no / change / stop); approved = an explicit on-screen Yes or No tap. At least one of them is present; approved wins if both are.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "answer"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "question_id": {
+      "$ref": "common.schema.json#/$defs/question_id"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "approved": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type",
+    "turn_id",
+    "question_id"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "required": [
+        "approved"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "type": "answer",
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "text": "yes go ahead"
+    },
+    {
+      "type": "answer",
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "approved": false
+    },
+    {
+      "type": "answer",
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "text": "no, send it to Priya instead"
+    }
+  ]
+}

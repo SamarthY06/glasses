@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/speak.schema.json",
+  "title": "speak (adapter -> phone)",
+  "description": "One or more complete, speakable sentences for the phone's TTS, sent the moment they are complete in OpenValet's stream. index starts at 0 per turn and increases by 1 across all sources; the phone speaks them in index order, only while the turn is current.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "speak"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/speak_source"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "index",
+    "text",
+    "source"
+  ],
+  "examples": [
+    {
+      "type": "speak",
+      "seq": 6,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "index": 0,
+      "text": "That's a bottle of olive oil.",
+      "source": "answer"
+    },
+    {
+      "type": "speak",
+      "seq": 4,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "index": 0,
+      "text": "Looking at the photo.",
+      "source": "narration"
+    },
+    {
+      "type": "speak",
+      "seq": 7,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "index": 1,
+      "text": "One sec, checking the label.",
+      "source": "say"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/server_message.schema.json",
+  "title": "Any adapter -> phone WebSocket message",
+  "description": "Discriminated by type.",
+  "oneOf": [
+    {
+      "$ref": "welcome.schema.json"
+    },
+    {
+      "$ref": "ack.schema.json"
+    },
+    {
+      "$ref": "status.schema.json"
+    },
+    {
+      "$ref": "speak.schema.json"
+    },
+    {
+      "$ref": "confirm.schema.json"
+    },
+    {
+      "$ref": "confirm_closed.schema.json"
+    },
+    {
+      "$ref": "reply.schema.json"
+    },
+    {
+      "$ref": "error.schema.json"
+    },
+    {
+      "$ref": "pong.schema.json"
+    },
+    {
+      "$ref": "backend_state.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "type": "pong",
+      "seq": 0,
+      "nonce": 1
+    }
+  ]
+}

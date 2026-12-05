@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/http_error.schema.json",
+  "title": "Error body of every non-2xx HTTP response",
+  "description": "Same shape on every route.",
+  "type": "object",
+  "properties": {
+    "error": {
+      "$ref": "common.schema.json#/$defs/http_error_code"
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "error",
+    "message"
+  ],
+  "examples": [
+    {
+      "error": "E_UNAUTHORIZED",
+      "message": "missing or invalid bearer token"
+    },
+    {
+      "error": "E_TOO_LARGE",
+      "message": "frame exceeds 2097152 bytes"
+    }
+  ]
+}

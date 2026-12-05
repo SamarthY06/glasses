@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/status.schema.json",
+  "title": "status (adapter -> phone)",
+  "description": "Progress of a turn as observed from OpenValet. Informational; never terminal; the phone shows it and never speaks it (spoken progress arrives as speak).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "status"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "state": {
+      "$ref": "common.schema.json#/$defs/turn_state"
+    },
+    "tool": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Only with state tool: the tool name, e.g. Read, WebSearch."
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Only with state tool: OpenValet's narration, if any."
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "state"
+  ],
+  "examples": [
+    {
+      "type": "status",
+      "seq": 3,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "state": "started"
+    },
+    {
+      "type": "status",
+      "seq": 5,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "state": "tool",
+      "tool": "Read",
+      "text": "Looking at the photo"
+    },
+    {
+      "type": "status",
+      "seq": 9,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "state": "slow"
+    }
+  ]
+}

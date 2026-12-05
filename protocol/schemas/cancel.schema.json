@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/cancel.schema.json",
+  "title": "cancel (phone -> adapter)",
+  "description": "The user interrupted the turn (barge-in, double press, Stop). The adapter answers with error E_CANCELLED for that turn_id and stops the OpenValet turn. Unknown or finished turns: no-op.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "cancel"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    }
+  },
+  "required": [
+    "type",
+    "turn_id"
+  ],
+  "examples": [
+    {
+      "type": "cancel",
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+    }
+  ]
+}

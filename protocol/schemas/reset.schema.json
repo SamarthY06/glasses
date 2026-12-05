@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/reset.schema.json",
+  "title": "reset (phone -> adapter)",
+  "description": "Start a fresh OpenValet voice session next time (agentd reset). hard = also stop a running turn. No reply on success; a connection-level error (no turn_id) on failure.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "reset"
+    },
+    "hard": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "examples": [
+    {
+      "type": "reset"
+    },
+    {
+      "type": "reset",
+      "hard": true
+    }
+  ]
+}

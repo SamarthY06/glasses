@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/ping.schema.json",
+  "title": "ping (phone -> adapter)",
+  "description": "Application-level RTT probe (liveness itself uses WebSocket control pings). Answered with pong echoing nonce.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ping"
+    },
+    "nonce": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "type",
+    "nonce"
+  ],
+  "examples": [
+    {
+      "type": "ping",
+      "nonce": 17
+    }
+  ]
+}

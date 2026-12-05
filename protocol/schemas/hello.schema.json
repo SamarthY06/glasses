@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/hello.schema.json",
+  "title": "hello (phone -> adapter)",
+  "description": "First message on every WebSocket, within 5 s of the upgrade. Anything else first closes 4400; nothing within 5 s closes 4408.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hello"
+    },
+    "protocol": {
+      "const": 1,
+      "description": "Protocol major version. Unsupported -> close 4426."
+    },
+    "device_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "device_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "app_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "resume": {
+      "type": "object",
+      "description": "Omit on the first connect of the app process. Present after a reconnect to receive missed messages.",
+      "properties": {
+        "session_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "session_id",
+        "last_seq"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "protocol",
+    "device_id",
+    "device_name",
+    "app_version"
+  ],
+  "examples": [
+    {
+      "type": "hello",
+      "protocol": 1,
+      "device_id": "6f1c2a8e-3b7d-4c51-9a0e-2d4f8b6c1e90",
+      "device_name": "Galaxy M13",
+      "app_version": "0.1.0"
+    },
+    {
+      "type": "hello",
+      "protocol": 1,
+      "device_id": "6f1c2a8e-3b7d-4c51-9a0e-2d4f8b6c1e90",
+      "device_name": "Galaxy M13",
+      "app_version": "0.1.0",
+      "resume": {
+        "session_id": "01938a2e-5a10-7c22-8e3f-1b2c3d4e5f60",
+        "last_seq": 41
+      }
+    }
+  ]
+}

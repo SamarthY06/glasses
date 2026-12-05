@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/pong.schema.json",
+  "title": "pong (adapter -> phone)",
+  "description": "Answer to ping. Always seq 0 (not replayed).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "pong"
+    },
+    "seq": {
+      "const": 0
+    },
+    "nonce": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "nonce"
+  ],
+  "examples": [
+    {
+      "type": "pong",
+      "seq": 0,
+      "nonce": 17
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/error.schema.json",
+  "title": "error (adapter -> phone)",
+  "description": "With turn_id: the turn is over (terminal). Without turn_id: connection-level, non-fatal.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "error"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "code": {
+      "$ref": "common.schema.json#/$defs/error_code"
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "agent_kind": {
+      "$ref": "common.schema.json#/$defs/agent_error_kind",
+      "description": "Only with E_AGENT."
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "code",
+    "message",
+    "retryable"
+  ],
+  "examples": [
+    {
+      "type": "error",
+      "seq": 3,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "code": "E_BACKEND_OFFLINE",
+      "message": "OpenValet is not running on this Mac",
+      "retryable": true
+    },
+    {
+      "type": "error",
+      "seq": 9,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "code": "E_AGENT",
+      "message": "rate limited",
+      "retryable": true,
+      "agent_kind": "rate_limit"
+    },
+    {
+      "type": "error",
+      "seq": 6,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "code": "E_CANCELLED",
+      "message": "cancelled by user",
+      "retryable": false
+    },
+    {
+      "type": "error",
+      "seq": 7,
+      "code": "E_UNKNOWN_TYPE",
+      "message": "unknown type \"played\"",
+      "retryable": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+dist/
+*.apk
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.env
+.kotlin/
+adapter/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

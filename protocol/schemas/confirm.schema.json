@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/confirm.schema.json",
+  "title": "confirm (adapter -> phone)",
+  "description": "OpenValet's safety gate needs a yes or no before an outward action. The phone speaks prompt (after the speak chunks already queued for this turn), then listens and sends answer within expires_in_ms. Silence means no.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "confirm"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "question_id": {
+      "$ref": "common.schema.json#/$defs/question_id"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "Speakable question, already ending in a question."
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Short screen text, e.g. 'Send email'."
+    },
+    "target": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Who or what the action affects, e.g. 'bob@example.com'."
+    },
+    "expires_in_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time left in OpenValet's confirm window when the adapter sent this message."
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "question_id",
+    "prompt",
+    "summary",
+    "target",
+    "expires_in_ms"
+  ],
+  "examples": [
+    {
+      "type": "confirm",
+      "seq": 8,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "prompt": "Send the email to Bob saying you'll be ten minutes late?",
+      "summary": "Send email",
+      "target": "bob@example.com",
+      "expires_in_ms": 9800
+    }
+  ]
+}

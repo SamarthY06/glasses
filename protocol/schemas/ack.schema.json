@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/ack.schema.json",
+  "title": "ack (adapter -> phone)",
+  "description": "Sent in the same event-loop step that received an accepted ask, before anything is awaited. duplicate = this turn_id was already known; it is not sent to OpenValet again.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ack"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "duplicate": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "duplicate"
+  ],
+  "examples": [
+    {
+      "type": "ack",
+      "seq": 2,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "duplicate": false
+    }
+  ]
+}

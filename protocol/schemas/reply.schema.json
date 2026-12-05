@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/reply.schema.json",
+  "title": "reply (adapter -> phone)",
+  "description": "The turn is finished (OpenValet done). Terminal. text = the whole answer for the screen; it was already spoken as speak chunks 0..chunks-1. If chunks is 0 and text is not empty, the phone speaks text.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "reply"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 8000
+    },
+    "chunks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of speak messages sent for this turn (all sources)."
+    },
+    "interrupted": {
+      "type": "boolean",
+      "description": "true = OpenValet stopped the turn early (another voice owner, or an interrupt that did not come from this phone)."
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "text",
+    "chunks",
+    "interrupted"
+  ],
+  "examples": [
+    {
+      "type": "reply",
+      "seq": 11,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "text": "That's a bottle of olive oil. The label says extra virgin, from Crete.",
+      "chunks": 3,
+      "interrupted": false,
+      "duration_ms": 4810
+    },
+    {
+      "type": "reply",
+      "seq": 4,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "text": "",
+      "chunks": 0,
+      "interrupted": true
+    }
+  ]
+}

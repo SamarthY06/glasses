@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/http_health_response.schema.json",
+  "title": "GET /health response (no auth)",
+  "description": "No secrets, no IPs, no counts, no backend state.",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "name": {
+      "const": "glasses-adapter"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "protocol": {
+      "const": 1
+    }
+  },
+  "required": [
+    "ok",
+    "name",
+    "adapter_version",
+    "protocol"
+  ],
+  "examples": [
+    {
+      "ok": true,
+      "name": "glasses-adapter",
+      "adapter_version": "0.1.0",
+      "protocol": 1
+    }
+  ]
+}

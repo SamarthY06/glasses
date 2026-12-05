@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glasses.local/protocol/v1/confirm_closed.schema.json",
+  "title": "confirm_closed (adapter -> phone)",
+  "description": "The confirm is over (answered, expired, replaced or cancelled). The phone stops listening for it. Not terminal for the turn.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "confirm_closed"
+    },
+    "seq": {
+      "$ref": "common.schema.json#/$defs/seq"
+    },
+    "turn_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "question_id": {
+      "$ref": "common.schema.json#/$defs/question_id"
+    },
+    "outcome": {
+      "$ref": "common.schema.json#/$defs/confirm_outcome"
+    }
+  },
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "question_id",
+    "outcome"
+  ],
+  "examples": [
+    {
+      "type": "confirm_closed",
+      "seq": 10,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "outcome": "approved"
+    },
+    {
+      "type": "confirm_closed",
+      "seq": 10,
+      "turn_id": "f3b2c1d0-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "question_id": "q_ab12",
+      "outcome": "expired"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glasses</string>
+    <string name="notification_channel_name">Glasses session</string>
+    <string name="notification_channel_description">Shows while Glasses listens to your glasses</string>
+    <string name="notification_title">Glasses is on</string>
+    <string name="notification_action_talk">Talk</string>
+    <string name="notification_action_stop_talking">Stop talking</string>
+    <string name="notification_action_stop">Stop</string>
+    <string name="notification_start_failed_title">Glasses could not start</string>
+    <string name="notification_start_failed_text">Open Glasses and grant the missing permissions.</string>
+</resources>
